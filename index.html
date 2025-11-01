@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MA-Tuitions</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #007bff, #00d4ff);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: #ffffff;
+    padding: 30px;
+    width: 90%;
+    max-width: 410px;
+    border-radius: 18px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.25);
+    animation: fadeIn .5s ease-in-out;
+  }
+
+  h2 {
+    text-align: center;
+    color: #007bff;
+    font-size: 22px;
+    margin-bottom: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  input {
+    width: 92%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #d4d4d4;
+    margin: 20px 0;
+    outline: none;
+    transition: .3s;
+  }
+
+  input:focus {
+    border-color: #0066ff;
+    box-shadow: 0 0 5px rgba(0,102,255,0.6);
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    background: #0066ff;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: 600;
+    transition: .3s;
+  }
+
+  button:hover {
+    background: #0047b3;
+  }
+
+  #resultBox {
+    margin-top: 18px;
+    padding: 14px;
+    background: #f0ffef;
+    border-radius: 10px;
+    display: none;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    animation: fadeIn .4s ease-in-out;
+    border-left: 6px solid #00b34a;
+  }
+
+  .fail {
+    background: #ffebeb !important;
+    border-left: 6px solid #ff2f2f !important;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+  }
+
+  table th, table td {
+    padding: 8px;
+    text-align: center;
+    font-size: 15px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  table th {
+    background: #007bff;
+    color: #fff;
+    border-radius: 6px 6px 0 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>📘 MA-Tuitions Result Portal</h2>
+
+  <input type="text" id="studentId" placeholder="Enter Student ID">
+
+  <button onclick="findResult()">Search Result</button>
+
+  <div id="resultBox"></div>
+</div>
+
+<script>
+const students = [
+  {
+    id: "st13242",
+    name: "Roshan Rashid",
+    total: 11,
+    percentage: 5.2,
+    grade: "F",
+    marks: { Maths: 0, Physics: 0, Chemistry: 0, English: 11, Urdu: "-", Islamiat: "-", Computer: 0, PST: 0, Sindhi: 0 }
+  },
+  {
+    id: "st13424",
+    name: "Haris Awan",
+    total: 85,
+    percentage: 40.4,
+    grade: "F",
+    marks: { Maths: 23, Physics: 14, Chemistry: 16, English: 18, Urdu: "-", Islamiat: "-", Computer: 0, PST: 15, Sindhi: 0 }
+  },
+  {
+    id: "st13865",
+    name: "Nimra Arshad",
+    total: 84,
+    percentage: 40.0,
+    grade: "F",
+    marks: { Maths: 0, Physics: 29, Chemistry: 28, English: 0, Urdu: "-", Islamiat: "-", Computer: 27, PST: 0, Sindhi: 0 }
+  },
+  {
+    id: "st13214",
+    name: "Hafsa Qadir",
+    total: 90,
+    percentage: 42.9,
+    grade: "F",
+    marks: { Maths: 15, Physics: 0, Chemistry: 0, English: 24.5, Urdu: "-", Islamiat: "-", Computer: 26, PST: 25, Sindhi: 0 }
+  },
+  {
+    id: "st13232",
+    name: "Hasan Shahid",
+    total: 99,
+    percentage: 47.14,
+    grade: "F",
+    marks: { Maths: 29, Physics: 22, Chemistry: 23, English: 0, Urdu: "-", Islamiat: "-", Computer: 25, PST: 0, Sindhi: 0 }
+  },
+  {
+    id: "st13642",
+    name: "Umar Khan",
+    total: 131.5,
+    percentage: 62.6,
+    grade: "C",
+    marks: { Maths: 19, Physics: 17, Chemistry: 18, English: 15, Urdu: 19, Islamiat: 22.5, Computer: 21, PST: "-", Sindhi: "-" }
+  },
+  {
+    id: "st13986",
+    name: "Ayan Ayyaz",
+    total: 142,
+    percentage: 67.6,
+    grade: "C",
+    marks: { Maths: 19, Physics: 14, Chemistry: 0, English: 27.5, Urdu:25, Islamiat: 29.5, Computer: 27, PST: "-", Sindhi: "-" }
+  },
+  {
+    id: "st13032",
+    name: "Mariam Malik",
+    total: 161.5,
+    percentage: 76.9,
+    grade: "A",
+    marks: { Maths: 25, Physics: 24.5, Chemistry: 29, English: 25, Urdu: 0, Islamiat: 29, Computer: 29, PST: "-", Sindhi: "-" }
+  },
+  {
+    id: "st13244",
+    name: "Aatikha Khan",
+    total: 0,
+    percentage: 0,
+    grade: "F",
+    marks: { Maths: 0, Physics: 0, Chemistry: 0, English: 0, Urdu: 0, Islamiat: 0, Computer: 0, PST: "-", Sindhi: "-" }
+  },
+  {
+    id: "st13252",
+    name: "Rayyan Saeed",
+    total: 163.5,
+    percentage: 77.9,
+    grade: "A",
+    marks: { Maths: 19, Physics: 28, Chemistry: 23, English: 18, Urdu: 20, Islamiat: 29.5, Computer: 26, PST: "-", Sindhi: "-"}
+  }
+];
+
+function findResult() {
+  let id = document.getElementById("studentId").value.trim();
+  let res = document.getElementById("resultBox");
+
+  let student = students.find(s => s.id === id);
+
+  if (!student) {
+    res.style.display = "block";
+    res.classList.add("fail");
+    res.innerHTML = "<strong>❌ Record Not Found</strong>";
+    return;
+  }
+
+  res.style.display = "block";
+  res.classList.remove("fail");
+
+  let marksTable = `
+    <table>
+      <tr><th>Subject</th><th>Marks</th></tr>
+      ${Object.entries(student.marks).map(([sub, val]) => `
+        <tr><td>${sub}</td><td>${val}</td></tr>
+      `).join("")}
+    </table>
+  `;
+
+  res.innerHTML = `
+    <h3 style="text-align:center;color:#007bff;margin-bottom:10px;">First Grand Test</h3>
+    <strong>👤 Name:</strong> ${student.name}<br><br>
+    ${marksTable}
+    <br><strong>Total Marks:</strong> ${student.total}<br>
+    <strong>Percentage:</strong> ${student.percentage}%<br>
+    <strong>Grade:</strong> ${student.grade}
+  `;
+
+  if (student.grade === "F") {
+    res.classList.add("fail");
+  }
+}
+</script>
+
+</body>
+</html>
